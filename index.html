@@ -4,104 +4,136 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Практика - Блинов С.А.</title>
-    <link rel="stylesheet" href="style.css">
+    <title>Star Voyager — Космический туризм</title>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
 
+    <link rel="stylesheet" href="./css/style.css">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        space: '#0b0d17',
+                        card: '#161b33',
+                        accent: '#4cc9f0',
+                    }
+                }
+            }
+        }
+    </script>
 </head>
 
-<body>
-    <div class="container menu-container">
-        <h1>Математические приложения</h1>
-        <p class="welcome-text">Выберите одно из приложений для работы с математическими вычислениями</p>
+<body class="bg-space text-white min-h-screen font-sans overflow-x-hidden">
+    <canvas id="warp"></canvas>
 
-        <div class="app-card">
-            <h2 class="app-title">Нахождение начала вектора</h2>
-            <p class="app-description">
-                Вычисление координат начальной точки вектора по известным компонентам вектора
-                и координатам конечной точки. Формула: A = B - a
-            </p>
-            <a href="zadacha1.html" class="app-link">Перейти к приложению</a>
-        </div>
-
-        <div class="app-card">
-            <h2 class="app-title">Частичная сумма ряда ln(1+x)</h2>
-            <p class="app-description">
-                Вычисление частичной суммы ряда Тейлора для функции натурального логарифма.
-                Ряд: ln(1+x) = x - x²/2 + x³/3 - x⁴/4 + ... (сходится при -1 < x ≤ 1) </p>
-                    <a href="zadacha2.html" class="app-link">Перейти к приложению</a>
-        </div>
-
-
-        <div class="app-card">
-            <h2 class="app-title">Транспонирование матрицы</h2>
-            <p class="app-description">
-                Преобразование матрицы путем замены строк на столбцы.
-                Формула: Aᵀ[i][j] = A[j][i]. Автоматическое создание матрицы при изменении размерности.
-            </p>
-            <a href="zadacha3.html" class="app-link">Перейти к приложению</a>
-        </div>
-
-
-
-        <div class="button-group" style="margin-top: 40px;">
-            <button onclick="showInstructions()" class="btn-secondary">Инструкция</button>
-            <button onclick="showAbout()" class="btn-primary">О проекте</button>
-        </div>
-
-        <div id="instructions" class="result-section" style="display: none; margin-top: 30px;">
-            <div class="result-title">Инструкция по использованию</div>
-            <div class="result-content">
-                <p><strong>1. Нахождение начала вектора:</strong></p>
-                <p>Введите компоненты вектора и координаты конечной точки через запятую</p>
-
-                <p><strong>2. Транспонирование матрицы:</strong></p>
-                <p>Задайте размерность матрицы и введите значения элементов</p>
-
-                <p><strong>3. Частичная сумма ряда:</strong></p>
-                <p>Введите значение x в интервале (-1; 1] и количество членов ряда</p>
-            </div>
-        </div>
-
-        <div id="about" class="result-section" style="display: none; margin-top: 30px;">
-            <div class="result-title">О проекте</div>
-            <div class="result-content">
-                <p>Набор математических приложений в рамках прохождения ознакомительной практики, выолнил Блинов С.А.,
-                    студент группы</p>
-                <p>Включает три инструмента для работы с:</p>
-                <ul style="text-align: left; margin-left: 20px;">
-                    <li>Векторными вычислениями</li>
-                    <li>Операциями с матрицами</li>
-                    <li>Вычислением рядов</li>
-                </ul>
-                <a href="./Отчет по ознакомительной практике Блинов.docx">ссылка на отчет по практике</a>
-            </div>
+    <div id="preloader"
+        class="fixed inset-0 z-[9999] bg-space flex items-center justify-center transition-opacity duration-500">
+        <div class="loader-circle border-4 border-accent border-t-transparent rounded-full w-16 h-16 animate-spin">
         </div>
     </div>
 
-    <script>
-        function showInstructions() {
-            document.getElementById('instructions').style.display = 'block';
-            document.getElementById('about').style.display = 'none';
-        }
+    <div class="max-w-6xl mx-auto p-4 flex flex-col gap-6 opacity-0 transition-opacity duration-1000" id="main-content">
 
-        function showAbout() {
-            document.getElementById('about').style.display = 'block';
-            document.getElementById('instructions').style.display = 'none';
-        }
+        <header class="grid grid-cols-1 md:grid-cols-4 gap-4" data-aos="fade-down" data-aos-duration="1000">
+            <div
+                class="md:col-span-3 glass p-6 rounded-lg border border-gray-800 flex flex-col sm:flex-row justify-between items-center shadow-lg">
+                <h1 class="text-3xl font-bold">Star<span class="text-accent">Voyager</span></h1>
+                <nav class="mt-4 sm:mt-0 flex gap-6">
+                    <a href="#" class="hover:text-accent transition-colors">Главная</a>
+                    <a href="#" class="hover:text-accent transition-colors">Туры</a>
+                    <a href="#" class="hover:text-accent transition-colors">Контакты</a>
+                </nav>
+            </div>
+            <div class="glass p-6 rounded-lg border border-gray-800 flex items-center justify-center shadow-lg">
+                <button id="openModal"
+                    class="bg-accent text-gray-900 font-bold py-2 px-4 rounded transition-all duration-300 hover:scale-105 hover:bg-pink-500 hover:text-white hover:shadow-[0_0_15px_#f72585]">
+                    Забронировать
+                </button>
+            </div>
+        </header>
 
-        document.addEventListener('click', function (event) {
-            const instructions = document.getElementById('instructions');
-            const about = document.getElementById('about');
+        <main class="grid grid-cols-1 lg:grid-cols-5 gap-6">
 
-            if (!event.target.closest('#instructions') && !event.target.closest('.btn-secondary')) {
-                instructions.style.display = 'none';
-            }
+            <aside class="lg:col-span-1 glass p-6 rounded-lg border border-gray-800 shadow-lg" data-aos="fade-right" data-aos-delay="200">
+                <h3 class="text-xl font-bold mb-3 text-accent">Почему мы?</h3>
+                <p class="text-gray-400 text-sm mb-6">10 лет безопасных полетов. Лучшие виды на Млечный путь и комфорт.
+                </p>
 
-            if (!event.target.closest('#about') && !event.target.closest('.btn-primary')) {
-                about.style.display = 'none';
-            }
-        });
-    </script>
+                <div
+                    class="bg-accent text-space font-bold p-4 rounded-lg text-center cursor-pointer transition-all duration-300 hover:-translate-y-2 hover:shadow-[0_10px_20px_rgba(76,201,240,0.5)] hover:opacity-80">
+                    Акция: Луна -10%
+                </div>
+            </aside>
+
+            <section class="lg:col-span-3 glass rounded-lg border border-gray-800 overflow-hidden shadow-lg p-2" data-aos="zoom-in" data-aos-delay="400">
+                <div class="swiper h-[300px] sm:h-[400px] rounded-lg">
+                    <div class="swiper-wrapper">
+                        <div class="swiper-slide"><img src="img/slide1.jpg" class="w-full h-full object-cover"
+                                alt="Mars"></div>
+                        <div class="swiper-slide"><img src="img/slide2.jpg" class="w-full h-full object-cover"
+                                alt="Saturn"></div>
+                        <div class="swiper-slide"><img src="img/slide3.jpg" class="w-full h-full object-cover"
+                                alt="Nebula"></div>
+                    </div>
+                    <div class="swiper-pagination"></div>
+                    <div class="swiper-button-prev"></div>
+                    <div class="swiper-button-next"></div>
+                </div>
+            </section>
+
+            <aside class="lg:col-span-1 glass p-6 rounded-lg border border-gray-800 shadow-lg hidden md:block" data-aos="fade-left" data-aos-delay="600">
+                <h3 class="text-xl font-bold mb-3 text-accent">Статистика</h3>
+                <ul class="space-y-4 text-gray-300 text-sm mt-4 cursor-default">
+                    <li class="border-b border-gray-700 pb-2 transition duration-300 hover:text-white hover:pl-2">1500+
+                        туристов</li>
+                    <li class="border-b border-gray-700 pb-2 transition duration-300 hover:text-white hover:pl-2">4
+                        планеты</li>
+                    <li class="transition duration-300 hover:text-white hover:pl-2">0 происшествий</li>
+                </ul>
+            </aside>
+
+        </main>
+
+        <footer class="glass p-6 rounded-lg border border-gray-800 text-center shadow-lg" data-aos="fade-up" data-aos-offset="0">
+            <p class="text-gray-500 text-sm">&copy; 2026 Star Voyager. Выполнено для контрольной работы студентом 3
+                курса группы 3523Б7ПИ1 Блиновым Степаном Андреевичем.</p>
+        </footer>
+
+    </div>
+
+    <div id="modalForm"
+        class="fixed inset-0 z-50 bg-black/80 flex items-center justify-center hidden opacity-0 transition-opacity duration-300">
+        <div class="glass border-2 border-accent p-8 rounded-xl w-full max-w-md relative transform scale-95 transition-transform duration-300"
+            id="modalContent">
+            <button id="closeModal"
+                class="absolute top-4 right-4 text-gray-400 hover:text-white text-2xl">&times;</button>
+            <h2 class="text-2xl font-bold mb-6 text-white">Оформление заявки</h2>
+
+            <form id="feedbackForm" class="space-y-4">
+                <div>
+                    <input type="text" id="userName" placeholder="Ваше имя"
+                        class="w-full bg-space border border-gray-700 text-white rounded px-4 py-3 focus:outline-none focus:border-accent transition-colors">
+                </div>
+                <div>
+                    <input type="text" id="userEmail" placeholder="Email (xxx@xxx.xx)"
+                        class="w-full bg-space border border-gray-700 text-white rounded px-4 py-3 focus:outline-none focus:border-accent transition-colors">
+                </div>
+                <button type="submit"
+                    class="w-full bg-accent text-space font-bold py-3 rounded hover:bg-white transition-colors">Отправить</button>
+                <div id="formError" class="text-red-500 text-sm hidden mt-2"></div>
+            </form>
+        </div>
+    </div>
+
+
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script src="js/script.js"></script>
+
 </body>
 
 </html>
